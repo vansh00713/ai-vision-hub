@@ -34,7 +34,7 @@ def check_pip():
 def check_yolo_model():
     """Check if YOLO model file exists"""
     print("\n=== YOLO Model Check ===")
-    model_path = Path(__file__).parent / "yolo8s.pt"
+    model_path = Path(__file__).parent / "yolo11n.pt"
     
     if model_path.exists():
         size_mb = model_path.stat().st_size / (1024 * 1024)
@@ -42,7 +42,7 @@ def check_yolo_model():
         print(f"   File size: {size_mb:.1f} MB")
         return True
     else:
-        print("❌ ERROR: yolo8s.pt not found")
+        print("❌ ERROR: yolo11n.pt not found")
         print(f"   Expected location: {model_path}")
         print("   Please place your YOLO model file in the backend directory")
         return False

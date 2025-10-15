@@ -2,21 +2,22 @@ from ultralytics import YOLO
 from pathlib import Path
 import os
 
-# Load the YOLO model (you'll need to place yolo8s.pt in the backend folder)
-MODEL_PATH = Path(__file__).parent / "yolo8s.pt"
+# Load the YOLO model (you'll need to place yolo11n.pt in the backend folder)
+MODEL_PATH = Path(__file__).parent / "yolo11n.pt"
 
 def get_model():
     """Load and return the YOLO model"""
     if not MODEL_PATH.exists():
-        raise FileNotFoundError(f"Model file not found at {MODEL_PATH}. Please place yolo8s.pt in the backend folder.")
+        raise FileNotFoundError(f"Model file not found at {MODEL_PATH}. Please place yolo11n.pt in the backend folder.")
     return YOLO(MODEL_PATH)
 
-def run_inference(image_path):
+def run_inference(image_path, confidence_threshold=0.5):
     """
     Run YOLO inference on an image and return results in the required format
     
     Args:
         image_path (str): Path to the image file
+        confidence_threshold (float): Minimum confidence for detections
         
     Returns:
         dict: Dictionary containing filename and detections
@@ -28,7 +29,7 @@ def run_inference(image_path):
         filename = Path(image_path).name
         
         # Perform prediction with confidence threshold
-        results = model.predict(image_path, conf=0.5)
+        results = model.predict(image_path, conf=confidence_threshold)
         result = results[0]
         
         # Extract detections
