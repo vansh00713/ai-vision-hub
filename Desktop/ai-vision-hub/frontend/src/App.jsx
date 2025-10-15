@@ -8,6 +8,8 @@ import DashboardPage from './pages/DashboardPage';
 import GalleryPage from './pages/GalleryPage';
 import TimelinePage from './pages/TimelinePage';
 import SettingsPage from './pages/SettingsPage';
+import SpaceStationDashboard from './components/SpaceStationDashboard';
+import AdvancedAnalysisDashboard from './components/AdvancedAnalysisDashboard';
 
 function App() {
   return (
@@ -22,6 +24,8 @@ function App() {
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/timeline" element={<TimelinePage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/space-station" element={<SpaceStationDashboard />} />
+            <Route path="/advanced-analysis" element={<AdvancedAnalysisDashboard />} />
           </Routes>
         </AnimatePresence>
       </div>
